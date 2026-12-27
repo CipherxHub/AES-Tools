@@ -1,28 +1,42 @@
-# AES-Tools 
-(AES Image Encryptor/Decryptor)
+# AES Image Tools
 
-A tool for encrypting and decrypting images using AES encryption.
+**Encrypt and decrypt image files with a password, from a small desktop app.**
 
-# Overview
+![Python](https://img.shields.io/badge/python-3-blue)
+![Tkinter](https://img.shields.io/badge/GUI-Tkinter-FFD43B)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-This project is a simple tool for encrypting and decrypting images using the Advanced Encryption Standard (AES). It leverages the PBKDF2 key derivation function to securely derive encryption keys from user-provided passwords. The application features a user-friendly graphical interface built with Tkinter.
+Pick an image, type a password, and get back a scrambled file that only the same password can open. Built with Python and a simple Tkinter window.
 
-# Features
+## How it works
 
-- **Image Encryption**: Securely encrypt images using a password.
-- **Image Decryption**: Decrypt previously encrypted images using the same password.
-- **Random Salt**: Uses a random salt for each encryption to enhance security.
-- **Initialization Vector (IV)**: Generates a unique IV for each encryption operation.
-- **User Interface**: Easy-to-use GUI for selecting images, entering passwords, and saving encrypted or decrypted images.
+- Your password becomes a key with **PBKDF2-HMAC-SHA256** (100,000 rounds) and a fresh random **salt**.
+- The image is encrypted with **AES** in **CFB** mode, using a fresh random **IV**.
+- The salt and IV are stored at the start of the output file, so decryption needs only the file and the password.
 
-# Requirements
+> [!NOTE]
+> This hides the contents (confidentiality). It does not detect tampering — CFB has no built-in integrity check, so a changed file won't be flagged, only decrypt to garbage. It's a learning project, not a tool for protecting high-value data.
 
-To run this project, you need to have Python installed along with the following libraries:
+## Run it
 
-- cryptography
-- tkinter 
+```bash
+git clone https://github.com/CipherxHub/AES-Tools.git
+cd AES-Tools
+pip install cryptography
+python final.py
+```
 
-You can install the necessary library with pip:
+Then in the window:
+1. Choose **Encrypt** or **Decrypt**.
+2. Select the image.
+3. Enter the password and choose where to save.
 
-- pip install cryptography
-- pip install tk
+Use the same password to decrypt that you used to encrypt — there is no recovery if you forget it.
+
+## In this repo
+
+`Cipher.jpg`, `encrypted.png` and `decrypted.jpg` are a worked example. `Project Report.pdf` is the original write-up from the coursework this started as.
+
+## License
+
+[MIT](LICENSE)
